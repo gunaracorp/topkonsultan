@@ -6,6 +6,33 @@ Format bersandar pada [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) d
 
 ---
 
+## [3.0.0.0.0] — 2026-12-03 · "Generasi 3 — Oracle" (Multi-Agen 46 Dewan + RAG)
+
+> Lompatan generasi: Oracle bukan lagi satu suara, melainkan **parlemen pakar**. Setiap pertanyaan berjalan melalui empat tahap — **RETRIEVE → ROUTE → DELIBERATE → SYNTHESIZE** — dengan grounding korpus internal (RAG) bersitasi `[S#]`, deliberasi paralel 3–4 dewan yang dipilih dari 46, dan vonis final yang disatukan Oracle Prime.
+
+### Ditambahkan
+- **Mesin deliberasi multi-agen (`src/lib/oracle/`)** — `engine.ts` (orchestrator 4 tahap sebagai async generator, siap streaming), `council-router.ts` (penugasan 3–4 dari 46 Dewan Pakar: kosakata otomatis dari profil dewan + boost kurasi domain per dewan), `llm.ts` (adapter dua provider: env OpenAI-compatible `AI_API_KEY`/`AI_BASE_URL`/`AI_MODEL` untuk produksi, SDK sandbox untuk lingkungan dev — dengan retry backoff, timeout keras, dan label engine).
+- **Korpus pengetahuan RAG (`knowledge.ts`)** — **133 dokumen / ±9.000 kata**: katalog 36 perizinan situs, kategori + jasa populer dari katalog 500 jasa, dan **22 dokumen kurasi regulasi Indonesia** (OSS-RBA & NIB, pendirian PT, PT PMA, KBLI, KITAS/IMK, pajak & Coretax, BPOM, halal BPJPH, SNI, PSE Komdigi, merek DJKI, BPJS, AMDAL/UKL-UPL, ekspor-impor API/HS/PEB, SLF/SIMBG, OJK, UU PDP) plus pengetahuan produk TOP (timeline 6 tahap, portal, QRIS NMID, kalkulator, Oracle itu sendiri). Deterministik — tanpa I/O, tanpa jaringan.
+- **Retriever BM25 (`retriever.ts`)** — tokenizer + **stemmer ringan bahasa Indonesia** (konsisten di kedua sisi: query & indeks), stopwords Indonesia/Inggris, field-boost judul/tag, snippet terpilih, skor keyakinan retrieval — dengan sitasi `[S1]…[Sn]` yang dipakai para dewan DAN vonis final.
+- **`POST /api/oracle` mode `deliberate` (SSE streaming)** — `text/event-stream` tahap demi tahap: `stage` → `sources` → `routing` → `council` (segera saat tiap dewan tuntas) → `answer` → `done` (meta: engine, dewan aktif, chunk, keyakinan, durasi). Tetap ter-gate VVIP (`x-vvip-code`).
+- **`GET /api/oracle`** — profil publik mesin tanpa VVIP: total dewan, daftar nama, statistik korpus (docs/words/algorithm), status engine.
+- **Mode `quick` tetap kompatibel** — kontrak JSON lama (chat lounge `#/vvip` & widget lama) tak berubah, kini melalui adapter Gen-3 dengan retry.
+- **Halaman `#/oracle` (Generasi 3 console)** — diindeks SEO (STATIC_SEO + sitemap priority 0.9), tertaut dari navbar utama & footer: gerbang VVIP satu-kunci dengan `#/vvip`, statistik mesin live (GET), konsol deliberasi **real-time ber-streaming** (tahapan bernomor, chip sitasi `[S#]` ber-tooltip, kartu panel routing ber-skor, kartu analisis tiap dewan muncul saat tuntas, vonis final berstruktur **VONIS/TINDAKAN/DASAR** dengan pewarnaan peran + baris meta), grid 46 dewan dengan badge **AKTIF** untuk panel yang sedang berjaya, dan CTA eksekusi manusia (booking/WhatsApp).
+- **Prompt Oracle Prime** — struktur vonis 4 bagian; hukum akurasi: angka & nomor regulasi HANYA dari konteks/analisis dewan, larangan mengarang; larangan disclaimer basa-basi.
+- **Degradasi anggun tiga-lapis** — provider gagal per dewan → dewan jatuh ke analisis RAG deterministik (persona + sitasi tetap); sintesis gagal → jawaban RAG-only terkomposisi; tanpa kredensial AI sama sekali → engine offline penuh. Deliberasi tidak pernah "mati" — selalu 200 dengan hasil terbaik yang tersedia.
+
+### Diperbaiki
+- **Resiliensi rate-limit** — retry backoff pada kedua provider (429/lonjakan sesaat) + stagger peluncuran dewan 600 ms antar dewan; satu dewan yang tetap gagal tidak lagi menjatuhkan deliberasi (terdegradasi per dewan, tercatat jelas di kartu "mode RAG").
+- **Kualitas routing bahasa Indonesia** — token tanpa stemming membuat "bisnisku"/"timku" tak pernah cocok dengan kosakata dewan; stemmer partikel/derivasi ringan + stopwords temporal ("bulan", "hari", dsb.) menuntaskan false match (mis. panel "Space Resources" untuk pertanyaan bisnis umum) dan panel skor-nol diganti pengisian panel strategi default.
+- **Ketegasan panel** — `routeCouncils` kini hanya menerima dewan ber-skor positif; slot sisa diisi panel default (Quantum Strategy, Global Macro, Market Creation) sehingga tidak pernah ada dewan tanpa relevansi yang menyebar.
+
+### Diubah
+- `maxDuration` route `/api/oracle` 30→60 s untuk menampung deliberasi 4 tahap.
+- Navbar utama menambah tautan **Oracle**; footer menambah tautan **Oracle Gen-3 (46 Dewan + RAG)**.
+- Nomor versi naik ke GENERASI 3 (`3.0.0.0.0`) sesuai makna rebuild arsitektur kecerdasan.
+
+---
+
 ## [2.5.1.0.0] — 2026-11-25 · "Kabar & Berkas" (Portal v2 — News & Documents)
 
 > Menuntaskan janji roadmap **2.4.x.x.x Portal v2**: notifikasi email status + unggah dokumen klien — kini hadir di atas fondasi Generasi 2 era Konversi & Konten.

@@ -8,7 +8,7 @@
 
 <br/>
 
-**◆ PENTA-VERSI v2.5.1.0.0 — "Kabar & Berkas" ◆**
+**◆ PENTA-VERSI v3.0.0.0.0 — "Generasi 3 — Oracle" ◆**
 
 [![Versi](https://img.shields.io/github/package-json/v/gunaracorp/topkonsultan?label=versi&color=7c3aed&style=for-the-badge)](https://github.com/gunaracorp/topkonsultan/blob/main/CHANGELOG.md)
 [![Rilis](https://img.shields.io/github/v/release/gunaracorp/topkonsultan?color=4f46e5&style=for-the-badge&label=rilis)](https://github.com/gunaracorp/topkonsultan/releases)
@@ -250,7 +250,7 @@ Navigasi hash (`#/perizinan`) **tetap berfungsi penuh** — komponen `SeoHead` m
 
 > ❝ *One Gateway for Every License and Business Glory — from company establishment to market domination across 190 countries.* ❞
 
-The official website of **PT TOP KONSULTAN INTERNASIONAL** (PUSAT PERIZINAN.COM) — engineered on the most modern web stack: **Next.js 16 + React 19 + TypeScript + Tailwind CSS 4**, powered by **Z.AI GLM** intelligence, and ready for **zero-config** deployment on Vercel. Versioning follows the five-segment **PENTA-VERSI** scheme (see above) — currently **v2.5.1.0.0 "News & Documents"**, kept in lockstep across 12 sync points by an automated CI guard.
+The official website of **PT TOP KONSULTAN INTERNASIONAL** (PUSAT PERIZINAN.COM) — engineered on the most modern web stack: **Next.js 16 + React 19 + TypeScript + Tailwind CSS 4**, powered by **Z.AI GLM** intelligence, and ready for **zero-config** deployment on Vercel. Versioning follows the five-segment **PENTA-VERSI** scheme (see above) — currently **v3.0.0.0.0 "Generation 3 — Oracle"**, kept in lockstep across 12 sync points by an automated CI guard.
 
 <div align="center">
 <img src="assets/readme/oracle-architecture.svg" alt="Oracle AI Architecture" width="100%"/>
@@ -340,7 +340,9 @@ bun run build           # production build (identical to Vercel)
 | `2.4.0.0.0` | Transaksi Penuh | ✅ **Terkirim** — invoice online `/invoice`, QRIS dinamis nominal-tertanam (EMVCo + CRC16), 12 mata uang, kartu tagihan di portal |
 | `2.5.0.0.0` | Konversi & Konten | ✅ **Terkirim** — blog 12 esai + pencarian & filter kategori, testimoni video sinematik 4 bahasa, kalkulator biaya perizinan 23 layanan |
 | `2.5.1.0.0` | Portal v2 (janji 2.4.x) | ✅ **Terkirim** — unggah dokumen klien + verifikasi officer, notifikasi email status 7 jenis peristiwa (tiket, tahap, dokumen, invoice), kartu Kabar Email di `/portal` |
-| `3.0.0.0.0` | Generasi 3 | Oracle AI multi-agen (46 dewan sebagai agen terpisah), pengetahuan internal RAG |
+| `3.0.0.0.0` | Generasi 3 — Oracle | ✅ **Terkirim** — **Oracle Gen-3: deliberasi multi-agen 4 tahap (RETRIEVE → ROUTE → DELIBERATE → SYNTHESIZE)**: 3–4 dewan dari 46 dirakit otomatis per pertanyaan, berdeliberasi paralel dengan persona ketuanya, ter-ground pada korpus RAG 133 dokumen (36 perizinan + jasa populer + kurasi regulasi Indonesia) bersitasi `[S#]`, vonis final disatukan Oracle Prime — streaming SSE real-time di `#/oracle` (gerbang VVIP), mode chat lama tetap kompatibel, degradasi anggun tiga-lapis |
+
+> 🧠 **Generasi 3 dalam satu tarikan napas:** pertanyaan → BM25 menarik dokumen regulasi/layanan paling relevan → router mencetak 46 dewan & merakit panel → tiap dewan beranalisis paralel (persona ketua + sitasi) → Oracle Prime menjatuhkan vonis (*VONIS · TINDAKAN · DASAR · penutup*). API: `GET /api/oracle` (profil publik), `POST /api/oracle` (`mode:"deliberate"` → SSE; `mode:"quick"` → JSON legacy).
 
 ---
 

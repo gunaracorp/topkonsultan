@@ -151,7 +151,7 @@ export type RouteKind =
   | "council-detail" | "industry-detail" | "insight-detail" | "not-found"
   | "jasa" | "jasa-category" | "jasa-detail"
   | "pricing" | "global" | "booking" | "awards" | "portal" | "payment" | "invoice"
-  | "kalkulator";
+  | "kalkulator" | "oracle";
 
 /** Bahasa hreflang inti untuk halaman katalog 500 jasa (ringkas & jujur). */
 const JASA_LANGS: readonly string[] = ["id", "en"];
@@ -343,6 +343,21 @@ const STATIC_SEO: Record<string, StaticSeo> = {
     description:
       "Member Lounge VVIP PT TOP KONSULTAN INTERNASIONAL — akses eksklusif dengan kode undangan.",
     noindex: true,
+  },
+  "/oracle": {
+    kind: "oracle",
+    title: `Oracle Generasi 3 — Multi-Agen 46 Dewan + RAG — ${S}`,
+    description:
+      "Mesin kecerdasan PT TOP KONSULTAN INTERNASIONAL: pertanyaan Anda dideliberasikan 3-4 dari 46 Dewan Pakar secara paralel, ter-ground pada korpus regulasi & layanan (RAG BM25) bersitasi [S#], lalu disatukan Oracle Prime menjadi vonis final — vonis, tindakan, dasar. Akses eksklusif Member VVIP.",
+    keywords: [
+      "oracle ai konsultan",
+      "46 dewan pakar",
+      "multi-agent ai perizinan",
+      "rag regulasi indonesia",
+      "konsultan ai indonesia",
+      "oracle generasi 3",
+      "konsultasi ai bisnis",
+    ],
   },
   "/portal": {
     kind: "portal",
@@ -687,6 +702,7 @@ export function buildSitemapEntries(): SitemapEntry[] {
     { path: "/jasa", priority: 0.9, changeFrequency: "weekly", lastModified: SITE_LASTMOD, languageSet: "core" },
     { path: "/services", priority: 0.9, changeFrequency: "weekly", lastModified: SITE_LASTMOD },
     { path: "/councils", priority: 0.8, changeFrequency: "weekly", lastModified: SITE_LASTMOD },
+    { path: "/oracle", priority: 0.9, changeFrequency: "weekly", lastModified: SITE_LASTMOD },
     { path: "/contact", priority: 0.8, changeFrequency: "monthly", lastModified: SITE_LASTMOD },
     { path: "/method", priority: 0.8, changeFrequency: "monthly", lastModified: SITE_LASTMOD },
     { path: "/results", priority: 0.8, changeFrequency: "monthly", lastModified: SITE_LASTMOD },

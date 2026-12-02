@@ -24,6 +24,7 @@ const NAV_LINKS: NavItem[] = [
   { to: "/councils", key: "nav.dewan" },
   { to: "/industries", key: "nav.industri" },
   { to: "/insights", key: "nav.wawasan" },
+  { to: "/oracle", label: "Oracle" },
   { to: "/about", key: "nav.tentang" },
 ];
 

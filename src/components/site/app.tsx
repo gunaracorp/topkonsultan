@@ -53,6 +53,7 @@ import PortalPage from "@/components/site/pages/portal";
 import PaymentPage from "@/components/site/pages/payment";
 import InvoicePage from "@/components/site/pages/invoice";
 import CalculatorPage from "@/components/site/pages/calculator";
+import OraclePage from "@/components/site/pages/oracle";
 
 export default function SiteApp({ initialPath = "/" }: { initialPath?: string }) {
   return (
@@ -207,6 +208,9 @@ function SiteShell() {
         break;
       case "kalkulator":
         view = <CalculatorPage />;
+        break;
+      case "oracle":
+        view = <OraclePage />;
         break;
       default: {
         const profile = COUNCIL_PROFILES[0];

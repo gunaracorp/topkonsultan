@@ -25,6 +25,7 @@ const CLIENT_LINKS = [
   { to: "/invoice", label: "Invoice Online" },
   { to: "/payment", label: "Pembayaran QRIS" },
   { to: "/kalkulator", label: "Kalkulator Biaya Izin" },
+  { to: "/oracle", label: "Oracle Gen-3 (46 Dewan + RAG)" },
   { to: "/booking", label: "Jadwalkan Sesi" },
   { to: "/pricing", label: "Harga & Paket" },
 ];

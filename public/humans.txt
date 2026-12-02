@@ -8,11 +8,11 @@
         Multibahasa: 195 bahasa — pemilih bahasa + Oracle AI
 
 /* SITE */
-        Versi: v2.5.1.0.0 "Kabar & Berkas" — PENTA-VERSI (satu sumber kebenaran: file VERSION)
+        Versi: v3.0.0.0.0 "Generasi 3 — Oracle" — PENTA-VERSI (satu sumber kebenaran: file VERSION)
         Standar: HTML5, WCAG-friendly (skip-link, focus management, prefers-reduced-motion)
         Bahasa terakhir: Bahasa Indonesia (id) — 194 bahasa lain dapat dipilih
         Komponen: Next.js 16 (React 19) · TypeScript · Tailwind CSS 4 · Prisma
-        AI: Oracle AI — GLM oleh Z.AI
+        AI: Oracle Generasi 3 — deliberasi multi-agen 46 Dewan + RAG BM25 — GLM oleh Z.AI
         Font: Inter & Space Grotesk
 
 /* THANKS */
